@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grammar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copiar versión de Forja main
+        run: |
+          VERSION="$(curl -fsSL https://raw.githubusercontent.com/forja-lang/forja/main/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)"
+          test -n "$VERSION"
+          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); p.version=process.argv[1]; fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');" "$VERSION"
+          echo "Forja version: $VERSION"
+      - name: Validar gramática tree-sitter
+        run: |
+          test -f src/parser.c
+          printf 'variable x = 42\n' > /tmp/forja_sample.fa
+          npx --yes tree-sitter-cli parse /tmp/forja_sample.fa > /dev/null
