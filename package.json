@@ -1,0 +1,9 @@
+{
+  "name": "tree-sitter-forja",
+  "version": "0.1.0",
+  "description": "Gramática tree-sitter para el lenguaje Forja",
+  "main": "bindings/node",
+  "keywords": ["tree-sitter", "forja", "parser"],
+  "license": "MIT",
+  "tree-sitter": [{ "scope": "source.forja", "file-types": ["fa"] }]
+}

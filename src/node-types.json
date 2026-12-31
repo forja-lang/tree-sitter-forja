@@ -1,0 +1,513 @@
+[
+  {
+    "type": "boolean",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "builtin",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "string",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "type",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "Alguno",
+    "named": false
+  },
+  {
+    "type": "Arreglo",
+    "named": false
+  },
+  {
+    "type": "BD",
+    "named": false
+  },
+  {
+    "type": "Booleano",
+    "named": false
+  },
+  {
+    "type": "CanalEmisor",
+    "named": false
+  },
+  {
+    "type": "CanalReceptor",
+    "named": false
+  },
+  {
+    "type": "Decimal",
+    "named": false
+  },
+  {
+    "type": "Entero",
+    "named": false
+  },
+  {
+    "type": "Error",
+    "named": false
+  },
+  {
+    "type": "Exacto",
+    "named": false
+  },
+  {
+    "type": "Funcion",
+    "named": false
+  },
+  {
+    "type": "Mapa",
+    "named": false
+  },
+  {
+    "type": "Ninguno",
+    "named": false
+  },
+  {
+    "type": "Nulo",
+    "named": false
+  },
+  {
+    "type": "Ok",
+    "named": false
+  },
+  {
+    "type": "Opcion",
+    "named": false
+  },
+  {
+    "type": "Resultado",
+    "named": false
+  },
+  {
+    "type": "Tarea",
+    "named": false
+  },
+  {
+    "type": "Texto",
+    "named": false
+  },
+  {
+    "type": "a_caracter",
+    "named": false
+  },
+  {
+    "type": "a_decimal",
+    "named": false
+  },
+  {
+    "type": "a_entero",
+    "named": false
+  },
+  {
+    "type": "a_texto",
+    "named": false
+  },
+  {
+    "type": "abrir_archivo",
+    "named": false
+  },
+  {
+    "type": "aleatorio",
+    "named": false
+  },
+  {
+    "type": "anterior",
+    "named": false
+  },
+  {
+    "type": "asegura",
+    "named": false
+  },
+  {
+    "type": "asegurar",
+    "named": false
+  },
+  {
+    "type": "asincrona",
+    "named": false
+  },
+  {
+    "type": "block_comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "canal",
+    "named": false
+  },
+  {
+    "type": "caso",
+    "named": false
+  },
+  {
+    "type": "clase",
+    "named": false
+  },
+  {
+    "type": "claves",
+    "named": false
+  },
+  {
+    "type": "coincidir",
+    "named": false
+  },
+  {
+    "type": "concatenar",
+    "named": false
+  },
+  {
+    "type": "const",
+    "named": false
+  },
+  {
+    "type": "constante",
+    "named": false
+  },
+  {
+    "type": "constructor",
+    "named": false
+  },
+  {
+    "type": "contiene",
+    "named": false
+  },
+  {
+    "type": "continuar",
+    "named": false
+  },
+  {
+    "type": "crear_directorio",
+    "named": false
+  },
+  {
+    "type": "cuando",
+    "named": false
+  },
+  {
+    "type": "donde",
+    "named": false
+  },
+  {
+    "type": "eliminar",
+    "named": false
+  },
+  {
+    "type": "enviar",
+    "named": false
+  },
+  {
+    "type": "es_arreglo",
+    "named": false
+  },
+  {
+    "type": "es_booleano",
+    "named": false
+  },
+  {
+    "type": "es_decimal",
+    "named": false
+  },
+  {
+    "type": "es_entero",
+    "named": false
+  },
+  {
+    "type": "es_lista",
+    "named": false
+  },
+  {
+    "type": "es_mapa",
+    "named": false
+  },
+  {
+    "type": "es_nulo",
+    "named": false
+  },
+  {
+    "type": "es_texto",
+    "named": false
+  },
+  {
+    "type": "escribir",
+    "named": false
+  },
+  {
+    "type": "escribir_archivo",
+    "named": false
+  },
+  {
+    "type": "este",
+    "named": false
+  },
+  {
+    "type": "existe_archivo",
+    "named": false
+  },
+  {
+    "type": "externa",
+    "named": false
+  },
+  {
+    "type": "externo",
+    "named": false
+  },
+  {
+    "type": "falso",
+    "named": false
+  },
+  {
+    "type": "fun",
+    "named": false
+  },
+  {
+    "type": "funcion",
+    "named": false
+  },
+  {
+    "type": "hilo",
+    "named": false
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "implementa",
+    "named": false
+  },
+  {
+    "type": "importar",
+    "named": false
+  },
+  {
+    "type": "insertar",
+    "named": false
+  },
+  {
+    "type": "leer",
+    "named": false
+  },
+  {
+    "type": "leer_archivo",
+    "named": false
+  },
+  {
+    "type": "line_comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "longitud",
+    "named": false
+  },
+  {
+    "type": "maximo",
+    "named": false
+  },
+  {
+    "type": "mientras",
+    "named": false
+  },
+  {
+    "type": "minimo",
+    "named": false
+  },
+  {
+    "type": "mut",
+    "named": false
+  },
+  {
+    "type": "no",
+    "named": false
+  },
+  {
+    "type": "nuevo",
+    "named": false
+  },
+  {
+    "type": "nulo",
+    "named": false
+  },
+  {
+    "type": "number",
+    "named": true
+  },
+  {
+    "type": "o",
+    "named": false
+  },
+  {
+    "type": "operator",
+    "named": true
+  },
+  {
+    "type": "otro",
+    "named": false
+  },
+  {
+    "type": "para",
+    "named": false
+  },
+  {
+    "type": "potencia",
+    "named": false
+  },
+  {
+    "type": "prestado",
+    "named": false
+  },
+  {
+    "type": "punctuation",
+    "named": true
+  },
+  {
+    "type": "raiz",
+    "named": false
+  },
+  {
+    "type": "rasgo",
+    "named": false
+  },
+  {
+    "type": "recibir",
+    "named": false
+  },
+  {
+    "type": "redondear",
+    "named": false
+  },
+  {
+    "type": "repetir",
+    "named": false
+  },
+  {
+    "type": "requiere",
+    "named": false
+  },
+  {
+    "type": "resultado",
+    "named": false
+  },
+  {
+    "type": "retornar",
+    "named": false
+  },
+  {
+    "type": "romper",
+    "named": false
+  },
+  {
+    "type": "seleccionar",
+    "named": false
+  },
+  {
+    "type": "si",
+    "named": false
+  },
+  {
+    "type": "siempre",
+    "named": false
+  },
+  {
+    "type": "sino",
+    "named": false
+  },
+  {
+    "type": "tiempo",
+    "named": false
+  },
+  {
+    "type": "tiempo_actual",
+    "named": false
+  },
+  {
+    "type": "tipo",
+    "named": false
+  },
+  {
+    "type": "unir",
+    "named": false
+  },
+  {
+    "type": "valores",
+    "named": false
+  },
+  {
+    "type": "var",
+    "named": false
+  },
+  {
+    "type": "variable",
+    "named": false
+  },
+  {
+    "type": "verdadero",
+    "named": false
+  },
+  {
+    "type": "y",
+    "named": false
+  }
+]

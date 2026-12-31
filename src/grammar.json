@@ -1,0 +1,734 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "forja",
+  "word": "identifier",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_token"
+      }
+    },
+    "_token": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "boolean"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "keyword"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "builtin"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "operator"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "punctuation"
+        }
+      ]
+    },
+    "line_comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "//"
+              },
+              {
+                "type": "PATTERN",
+                "value": ".*"
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "#"
+              },
+              {
+                "type": "PATTERN",
+                "value": ".*"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block_comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "/*"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+          },
+          {
+            "type": "STRING",
+            "value": "/"
+          }
+        ]
+      }
+    },
+    "string": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "\""
+              },
+              {
+                "type": "PATTERN",
+                "value": "([^\"\\\\]|\\\\.)*"
+              },
+              {
+                "type": "STRING",
+                "value": "\""
+              }
+            ]
+          }
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "'"
+              },
+              {
+                "type": "PATTERN",
+                "value": "([^'\\\\]|\\\\.)*"
+              },
+              {
+                "type": "STRING",
+                "value": "'"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "number": {
+      "type": "PATTERN",
+      "value": "\\d+(\\.\\d+)?"
+    },
+    "boolean": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "verdadero"
+        },
+        {
+          "type": "STRING",
+          "value": "falso"
+        },
+        {
+          "type": "STRING",
+          "value": "nulo"
+        }
+      ]
+    },
+    "keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "importar"
+        },
+        {
+          "type": "STRING",
+          "value": "variable"
+        },
+        {
+          "type": "STRING",
+          "value": "var"
+        },
+        {
+          "type": "STRING",
+          "value": "constante"
+        },
+        {
+          "type": "STRING",
+          "value": "const"
+        },
+        {
+          "type": "STRING",
+          "value": "mut"
+        },
+        {
+          "type": "STRING",
+          "value": "si"
+        },
+        {
+          "type": "STRING",
+          "value": "sino"
+        },
+        {
+          "type": "STRING",
+          "value": "o"
+        },
+        {
+          "type": "STRING",
+          "value": "mientras"
+        },
+        {
+          "type": "STRING",
+          "value": "para"
+        },
+        {
+          "type": "STRING",
+          "value": "repetir"
+        },
+        {
+          "type": "STRING",
+          "value": "romper"
+        },
+        {
+          "type": "STRING",
+          "value": "continuar"
+        },
+        {
+          "type": "STRING",
+          "value": "funcion"
+        },
+        {
+          "type": "STRING",
+          "value": "fun"
+        },
+        {
+          "type": "STRING",
+          "value": "retornar"
+        },
+        {
+          "type": "STRING",
+          "value": "clase"
+        },
+        {
+          "type": "STRING",
+          "value": "constructor"
+        },
+        {
+          "type": "STRING",
+          "value": "nuevo"
+        },
+        {
+          "type": "STRING",
+          "value": "prestado"
+        },
+        {
+          "type": "STRING",
+          "value": "tipo"
+        },
+        {
+          "type": "STRING",
+          "value": "coincidir"
+        },
+        {
+          "type": "STRING",
+          "value": "caso"
+        },
+        {
+          "type": "STRING",
+          "value": "externo"
+        },
+        {
+          "type": "STRING",
+          "value": "externa"
+        },
+        {
+          "type": "STRING",
+          "value": "hilo"
+        },
+        {
+          "type": "STRING",
+          "value": "canal"
+        },
+        {
+          "type": "STRING",
+          "value": "enviar"
+        },
+        {
+          "type": "STRING",
+          "value": "recibir"
+        },
+        {
+          "type": "STRING",
+          "value": "unir"
+        },
+        {
+          "type": "STRING",
+          "value": "rasgo"
+        },
+        {
+          "type": "STRING",
+          "value": "implementa"
+        },
+        {
+          "type": "STRING",
+          "value": "donde"
+        },
+        {
+          "type": "STRING",
+          "value": "seleccionar"
+        },
+        {
+          "type": "STRING",
+          "value": "tiempo"
+        },
+        {
+          "type": "STRING",
+          "value": "otro"
+        },
+        {
+          "type": "STRING",
+          "value": "cuando"
+        },
+        {
+          "type": "STRING",
+          "value": "requiere"
+        },
+        {
+          "type": "STRING",
+          "value": "asegura"
+        },
+        {
+          "type": "STRING",
+          "value": "siempre"
+        },
+        {
+          "type": "STRING",
+          "value": "resultado"
+        },
+        {
+          "type": "STRING",
+          "value": "anterior"
+        },
+        {
+          "type": "STRING",
+          "value": "este"
+        },
+        {
+          "type": "STRING",
+          "value": "asincrona"
+        },
+        {
+          "type": "STRING",
+          "value": "y"
+        },
+        {
+          "type": "STRING",
+          "value": "no"
+        },
+        {
+          "type": "STRING",
+          "value": "BD"
+        }
+      ]
+    },
+    "type": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "Entero"
+        },
+        {
+          "type": "STRING",
+          "value": "Decimal"
+        },
+        {
+          "type": "STRING",
+          "value": "Texto"
+        },
+        {
+          "type": "STRING",
+          "value": "Booleano"
+        },
+        {
+          "type": "STRING",
+          "value": "Nulo"
+        },
+        {
+          "type": "STRING",
+          "value": "Exacto"
+        },
+        {
+          "type": "STRING",
+          "value": "Arreglo"
+        },
+        {
+          "type": "STRING",
+          "value": "Mapa"
+        },
+        {
+          "type": "STRING",
+          "value": "Resultado"
+        },
+        {
+          "type": "STRING",
+          "value": "Opcion"
+        },
+        {
+          "type": "STRING",
+          "value": "Funcion"
+        },
+        {
+          "type": "STRING",
+          "value": "CanalEmisor"
+        },
+        {
+          "type": "STRING",
+          "value": "CanalReceptor"
+        },
+        {
+          "type": "STRING",
+          "value": "Tarea"
+        },
+        {
+          "type": "STRING",
+          "value": "Ok"
+        },
+        {
+          "type": "STRING",
+          "value": "Error"
+        },
+        {
+          "type": "STRING",
+          "value": "Alguno"
+        },
+        {
+          "type": "STRING",
+          "value": "Ninguno"
+        }
+      ]
+    },
+    "builtin": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "escribir"
+        },
+        {
+          "type": "STRING",
+          "value": "leer"
+        },
+        {
+          "type": "STRING",
+          "value": "asegurar"
+        },
+        {
+          "type": "STRING",
+          "value": "longitud"
+        },
+        {
+          "type": "STRING",
+          "value": "aleatorio"
+        },
+        {
+          "type": "STRING",
+          "value": "redondear"
+        },
+        {
+          "type": "STRING",
+          "value": "potencia"
+        },
+        {
+          "type": "STRING",
+          "value": "raiz"
+        },
+        {
+          "type": "STRING",
+          "value": "maximo"
+        },
+        {
+          "type": "STRING",
+          "value": "minimo"
+        },
+        {
+          "type": "STRING",
+          "value": "concatenar"
+        },
+        {
+          "type": "STRING",
+          "value": "insertar"
+        },
+        {
+          "type": "STRING",
+          "value": "eliminar"
+        },
+        {
+          "type": "STRING",
+          "value": "contiene"
+        },
+        {
+          "type": "STRING",
+          "value": "claves"
+        },
+        {
+          "type": "STRING",
+          "value": "valores"
+        },
+        {
+          "type": "STRING",
+          "value": "a_caracter"
+        },
+        {
+          "type": "STRING",
+          "value": "a_texto"
+        },
+        {
+          "type": "STRING",
+          "value": "a_entero"
+        },
+        {
+          "type": "STRING",
+          "value": "a_decimal"
+        },
+        {
+          "type": "STRING",
+          "value": "es_entero"
+        },
+        {
+          "type": "STRING",
+          "value": "es_texto"
+        },
+        {
+          "type": "STRING",
+          "value": "es_decimal"
+        },
+        {
+          "type": "STRING",
+          "value": "es_booleano"
+        },
+        {
+          "type": "STRING",
+          "value": "es_lista"
+        },
+        {
+          "type": "STRING",
+          "value": "es_mapa"
+        },
+        {
+          "type": "STRING",
+          "value": "es_nulo"
+        },
+        {
+          "type": "STRING",
+          "value": "es_arreglo"
+        },
+        {
+          "type": "STRING",
+          "value": "tiempo_actual"
+        },
+        {
+          "type": "STRING",
+          "value": "abrir_archivo"
+        },
+        {
+          "type": "STRING",
+          "value": "leer_archivo"
+        },
+        {
+          "type": "STRING",
+          "value": "escribir_archivo"
+        },
+        {
+          "type": "STRING",
+          "value": "crear_directorio"
+        },
+        {
+          "type": "STRING",
+          "value": "existe_archivo"
+        }
+      ]
+    },
+    "identifier": {
+      "type": "PATTERN",
+      "value": "[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    "operator": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "->"
+          },
+          {
+            "type": "STRING",
+            "value": "=>"
+          },
+          {
+            "type": "STRING",
+            "value": "=="
+          },
+          {
+            "type": "STRING",
+            "value": "!="
+          },
+          {
+            "type": "STRING",
+            "value": ">="
+          },
+          {
+            "type": "STRING",
+            "value": "<="
+          },
+          {
+            "type": "STRING",
+            "value": "&&"
+          },
+          {
+            "type": "STRING",
+            "value": "||"
+          },
+          {
+            "type": "STRING",
+            "value": "+="
+          },
+          {
+            "type": "STRING",
+            "value": "-="
+          },
+          {
+            "type": "STRING",
+            "value": "*="
+          },
+          {
+            "type": "STRING",
+            "value": "/="
+          },
+          {
+            "type": "STRING",
+            "value": "%="
+          },
+          {
+            "type": "STRING",
+            "value": "++"
+          },
+          {
+            "type": "STRING",
+            "value": "--"
+          },
+          {
+            "type": "STRING",
+            "value": "+"
+          },
+          {
+            "type": "STRING",
+            "value": "-"
+          },
+          {
+            "type": "STRING",
+            "value": "*"
+          },
+          {
+            "type": "STRING",
+            "value": "/"
+          },
+          {
+            "type": "STRING",
+            "value": "%"
+          },
+          {
+            "type": "STRING",
+            "value": "="
+          },
+          {
+            "type": "STRING",
+            "value": "<"
+          },
+          {
+            "type": "STRING",
+            "value": ">"
+          },
+          {
+            "type": "STRING",
+            "value": "!"
+          },
+          {
+            "type": "STRING",
+            "value": "&"
+          },
+          {
+            "type": "STRING",
+            "value": "|"
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          }
+        ]
+      }
+    },
+    "punctuation": {
+      "type": "PATTERN",
+      "value": "[{}()\\[\\];,.;?@]"
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s+"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "line_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "block_comment"
+    }
+  ],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}
